@@ -707,12 +707,12 @@ export default function App() {
   const statusMeta = STATUS_DISPLAY[liveStatus];
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#090D16] text-slate-100">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-[#090D16] text-slate-100">
       {/* Top Bar Contract: Brand wordmark — Nav links — 1 Primary Action */}
-      <header className="flex h-16 shrink-0 items-center justify-between gap-8 border-b border-slate-800/80 bg-[#0B101B] px-5 lg:px-7">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-800/80 bg-[#0B101B] px-3 sm:h-16 sm:gap-8 sm:px-5 lg:px-7">
         <a
           href="#workspace"
-          className="font-display flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0"
+          className="font-display flex items-center gap-2 text-base font-bold tracking-tight text-slate-50 whitespace-nowrap shrink-0 sm:gap-2.5 sm:text-lg"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950">
             <Radio className="h-4 w-4 stroke-[2.4]" />
@@ -747,39 +747,42 @@ export default function App() {
           </a>
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileDocsOpen(true)}
-            className="inline-flex lg:hidden items-center gap-2 rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 whitespace-nowrap shrink-0"
+            className="inline-flex lg:hidden items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-slate-600 whitespace-nowrap shrink-0"
+            aria-label={`Open knowledge base, ${documents.length} documents`}
           >
             <FolderOpen className="h-4 w-4 text-cyan-400" />
-            <span>Docs ({documents.length})</span>
+            <span className="hidden sm:inline">Docs ({documents.length})</span>
           </button>
 
           {isLiveActive ? (
             <button
               type="button"
               onClick={handleStopLive}
-              className="inline-flex items-center gap-2 rounded-lg bg-rose-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-rose-500 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-2.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-rose-500 whitespace-nowrap shrink-0 sm:gap-2 sm:px-4"
+              aria-label="Stop live voice"
             >
               <PhoneOff className="h-3.5 w-3.5" />
-              <span>Stop Live</span>
+              <span className="hidden sm:inline">Stop Live</span>
             </button>
           ) : (
             <button
               type="button"
               onClick={handleStartLive}
-              className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-95 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 px-2.5 py-2 text-xs font-semibold text-slate-950 transition-opacity hover:opacity-95 whitespace-nowrap shrink-0 sm:gap-2 sm:px-4"
+              aria-label="Start live voice"
             >
               <Mic className="h-3.5 w-3.5" />
-              <span>Start Live</span>
+              <span className="hidden sm:inline">Start Live</span>
             </button>
           )}
           <button
             type="button"
             onClick={() => setClapEnabled((enabled) => !enabled)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`hidden md:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               clapEnabled
                 ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
                 : 'border-slate-700/80 bg-slate-900 text-slate-400'
@@ -814,9 +817,9 @@ export default function App() {
           {/* Live Voice Control & Status Stage */}
           <section
             id="voice-stage"
-            className="border-b border-slate-800/80 bg-[#0C1220] px-5 py-3.5 lg:px-7"
+            className="border-b border-slate-800/80 bg-[#0C1220] px-3 py-2.5 sm:px-5 sm:py-3.5 lg:px-7"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
               <div className="flex items-center gap-5">
                 <div className="flex items-center gap-2.5">
                   <span className={`h-2.5 w-2.5 rounded-full ${statusMeta.dotClass}`} />
@@ -841,11 +844,11 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:gap-2.5">
                 <button
                   type="button"
                   onClick={() => setGestureEnabled((enabled) => !enabled)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`hidden md:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     gestureEnabled
                       ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-300'
                       : 'border-slate-700/80 bg-slate-900 text-slate-400'
@@ -945,8 +948,8 @@ export default function App() {
           </section>
 
           {/* Mode & Conversation Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 px-5 py-2.5 lg:px-7">
-            <div className="flex items-center gap-1 rounded-lg bg-slate-900/90 p-1 border border-slate-800/80">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 px-3 py-2 sm:gap-3 sm:px-5 sm:py-2.5 lg:px-7">
+            <div className="flex min-w-0 items-center gap-1 rounded-lg border border-slate-800/80 bg-slate-900/90 p-1">
               <button
                 type="button"
                 onClick={() => setChatMode('general')}
@@ -957,7 +960,7 @@ export default function App() {
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>General AI</span>
+                <span className="hidden sm:inline">General AI</span>
               </button>
               <button
                 type="button"
@@ -969,18 +972,20 @@ export default function App() {
                 }`}
               >
                 <BookOpen className="h-3.5 w-3.5" />
-                <span>Document AI ({documents.length})</span>
+                <span className="hidden sm:inline">Document AI ({documents.length})</span>
+                <span className="sm:hidden">Docs</span>
               </button>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-4">
               <button
                 type="button"
                 onClick={() => void handleCreateFile()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 transition-colors hover:bg-cyan-500/20"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 transition-colors hover:bg-cyan-500/20 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs sm:font-medium"
+                aria-label="Create file"
               >
                 <Download className="h-3.5 w-3.5" />
-                <span>Create file</span>
+                <span className="hidden sm:inline">Create file</span>
               </button>
               <span className="hidden sm:inline text-xs text-slate-400">
                 {chatMode === 'general'
@@ -991,10 +996,11 @@ export default function App() {
                 type="button"
                 onClick={handleClearConversation}
                 disabled={messages.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap shrink-0"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 text-slate-300 transition-colors hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-xs sm:font-medium"
+                aria-label="Clear conversation"
               >
                 <Eraser className="h-3.5 w-3.5" />
-                <span>Clear conversation</span>
+                <span className="hidden sm:inline">Clear conversation</span>
               </button>
             </div>
           </div>
@@ -1037,7 +1043,7 @@ export default function App() {
           {/* Chat Conversation Stream */}
           <div
             data-chat-stream
-            className="flex-1 overflow-y-auto px-5 py-6 lg:px-7"
+            className="flex-1 overflow-y-auto px-3 py-4 sm:px-5 sm:py-6 lg:px-7"
             style={{
               transform: `scale(${zoomScale})`,
               transformOrigin: 'top center',
@@ -1177,7 +1183,7 @@ export default function App() {
           </div>
 
           {/* Text Chat Input Composer (always available without Live session) */}
-          <div className="border-t border-slate-800/80 bg-[#0B101B] px-5 py-4 lg:px-7">
+          <div className="border-t border-slate-800/80 bg-[#0B101B] px-3 py-3 sm:px-5 sm:py-4 lg:px-7" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
             <div className="mx-auto max-w-3xl">
               {textError && (
                 <div
@@ -1199,7 +1205,7 @@ export default function App() {
                 </div>
               )}
 
-              <form onSubmit={handleSendText} className="flex items-end gap-3">
+              <form onSubmit={handleSendText} className="flex items-end gap-2 sm:gap-3">
                 <div className="relative flex-1">
                   <textarea
                     rows={1}
@@ -1216,20 +1222,21 @@ export default function App() {
                         ? 'Ask a question about your uploaded PDF, DOCX, or TXT files...'
                         : 'Ask any question (Python, AI/ML, SQL, Math, General Knowledge)...'
                     }
-                    className="w-full resize-none rounded-xl border border-slate-700/80 bg-[#101827] px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none"
+                    className="max-h-32 w-full resize-none rounded-xl border border-slate-700/80 bg-[#101827] px-3 py-2.5 text-base text-slate-100 placeholder-slate-500 focus:border-cyan-500 focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={!inputText.trim() || isSendingText}
-                  className="inline-flex h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-5 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0"
+                  className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-sm font-semibold text-slate-950 transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto sm:gap-2 sm:px-5"
+                  aria-label="Send message"
                 >
                   {isSendingText ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Send className="h-4 w-4" />
                   )}
-                  <span>Send</span>
+                  <span className="hidden sm:inline">Send</span>
                 </button>
               </form>
             </div>
